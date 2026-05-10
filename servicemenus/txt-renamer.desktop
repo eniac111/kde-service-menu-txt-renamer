@@ -1,0 +1,60 @@
+#
+#	Part of kde-service-menu-txt-renamer
+#	Copyright (C) 2025 Blagovest Petrov <blagovest@petrovs.info>
+#
+#	This program is free software: you can redistribute it and/or modify
+#	it under the terms of the GNU General Public License as published by
+#	the Free Software Foundation, either version 3 of the License, or
+#	(at your option) any later version.
+#
+#	This program is distributed in the hope that it will be useful,
+#	but WITHOUT ANY WARRANTY; without even the implied warranty of
+#	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#	GNU General Public License for more details.
+#
+#	You should have received a copy of the GNU General Public License
+#	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+[Desktop Entry]
+Type=Service
+ServiceTypes=KonqPopupMenu/Plugin
+MimeType=inode/directory;
+Actions=Rename;RenameRecursive;
+Name=Txt Renamer service menu
+X-KDE-Submenu=Txt Renamer
+X-KDE-Submenu[bg]=Преименуване на txt файлове
+X-KDE-Submenu[de]=Txt-Umbenenner
+X-KDE-Submenu[es]=Renombrador Txt
+X-KDE-Submenu[fr]=Renommeur Txt
+X-KDE-Submenu[it]=Rinomina Txt
+X-KDE-Submenu[pt]=Renomeador Txt
+
+
+#----------------------------------------
+
+[Desktop Action Rename]
+Name=Rename .txt files (this folder)
+Name[bg]=Преименуване на txt файлове (тази папка)
+Name[de]=.txt-Dateien umbenennen (dieser Ordner)
+Name[es]=Renombrar archivos .txt (esta carpeta)
+Name[fr]=Renommer les fichiers .txt (ce dossier)
+Name[it]=Rinomina file .txt (questa cartella)
+Name[pt]=Renomear ficheiros .txt (esta pasta)
+
+Icon=edit-rename
+Exec=txt-renamer-kdialog rename %F
+
+#----------------------------------------
+
+[Desktop Action RenameRecursive]
+Name=Rename .txt files (recursive)
+Name[bg]=Преименуване на txt файлове (рекурсивно)
+Name[de]=.txt-Dateien umbenennen (rekursiv)
+Name[es]=Renombrar archivos .txt (recursivo)
+Name[fr]=Renommer les fichiers .txt (récursif)
+Name[it]=Rinomina file .txt (ricorsivo)
+Name[pt]=Renomear ficheiros .txt (recursivo)
+
+Icon=edit-rename
+Exec=txt-renamer-kdialog rename_recursive %F

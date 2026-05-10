@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+#
+#	Part of kde-service-menu-txt-renamer
+#	Copyright (C) 2025 Blagovest Petrov <blagovest@petrovs.info>
+#
+#	This program is free software: you can redistribute it and/or modify
+#	it under the terms of the GNU General Public License as published by
+#	the Free Software Foundation, either version 3 of the License, or
+#	(at your option) any later version.
+#
+#	This program is distributed in the hope that it will be useful,
+#	but WITHOUT ANY WARRANTY; without even the implied warranty of
+#	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#	GNU General Public License for more details.
+#
+#	You should have received a copy of the GNU General Public License
+#	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Usage: txt-renamer-kdialog <action> <dir> [<dir> ...]
+#   action: rename | rename_recursive
+
+action="$1"; shift
+
+case "$action" in
+    rename)
+        maxdepth=(-maxdepth 1)
+        title="Txt Renamer"
+        ;;
+    rename_recursive)
+        maxdepth=()
+        title="Txt Renamer (Recursive)"
+        ;;
+    *)
+        kdialog --title "Txt Renamer" --error "Unknown action: $action"
+        exit 1
+        ;;
+esac
+
+renamed=0
+skipped=0
+conflicts=0
+conflict_msgs=""
+
+for dir in "$@"; do
+    while IFS= read -r -d '' f; do
+        base="${f##*/}"
+        lower=$(echo "$base" | tr '[:upper:]' '[:lower:]')
+        dest="${f%/*}/$lower"
+
+        if [[ "$base" == "$lower" ]]; then
+            skipped=$((skipped + 1))
+        elif [[ -e "$dest" ]]; then
+            conflicts=$((conflicts + 1))
+            conflict_msgs+="• $base cannot be renamed, $lower already exists\n"
+        else
+            mv -- "$f" "$dest"
+            renamed=$((renamed + 1))
+        fi
+    done < <(find "$dir" "${maxdepth[@]}" -type f -iname "*.txt" -print0 2>/dev/null)
+done
+
+if [[ -n "$conflict_msgs" ]]; then
+    kdialog --title "$title" --sorry "$(printf '%b' "$conflict_msgs")"
+fi
+
+if [[ $renamed -eq 0 && $skipped -eq 0 && $conflicts -eq 0 ]]; then
+    msg="No .txt files found"
+else
+    msg="✓ $renamed renamed  ·  $skipped already lowercase  ·  $conflicts conflicts"
+fi
+
+kdialog --title "$title" --passivepopup "$msg" 5
